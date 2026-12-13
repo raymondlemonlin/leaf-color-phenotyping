@@ -1,4 +1,4 @@
-# YOLOv7 leaf segmentation and per-leaf color
+# YOLOv7 leaf segmentation (with custom trained models for Arabidopsis and bok choy)
 
 Instance segmentation of individual leaves with YOLOv7, followed by per-leaf color statistics (HSI and RGB) and an image-level summary. Used for Arabidopsis, bok choy and sweet basil in our study.
 
