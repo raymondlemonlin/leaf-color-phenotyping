@@ -1,0 +1,6 @@
+path: data/leaf_seg_arabidopsis
+train: images/train
+val: images/val
+
+nc: 1
+names: [leaf]
