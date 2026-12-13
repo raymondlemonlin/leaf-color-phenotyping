@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "leaf-color-phenotyping"
+abstract: "Phenotyping tools for early detection of nitrogen deficiency from leaf color saturation drop in RGB images."
+type: software
+authors:
+  - family-names: Lin
+    given-names: Raymond Ching-Min
+    affiliation: "Institute of Molecular Biology, Academia Sinica, Taipei, Taiwan"
+  - family-names: Wang
+    given-names: Meng-Jia
+    affiliation: "Institute of Molecular Biology, Academia Sinica, Taipei, Taiwan"
+  - family-names: Chang
+    given-names: Hung-Shuo
+    affiliation: "Institute of Information Science, Academia Sinica, Taipei, Taiwan"
+  - family-names: Liao
+    given-names: Hong-Yuan Mark
+    affiliation: "Institute of Information Science, Academia Sinica, Taipei, Taiwan"
+  - family-names: Tsay
+    given-names: Yi-Fang
+    affiliation: "Institute of Molecular Biology, Academia Sinica, Taipei, Taiwan"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/raymondlemonlin/leaf-color-phenotyping"
+keywords:
+  - plant phenotyping
+  - nitrogen deficiency
+  - leaf color
+  - saturation
+  - RGB imaging
+preferred-citation:
+  type: article
+  status: in-preparation
+  title: "Saturation drop in leaves reveals early nitrogen deficiency"
+  # On publication: remove the "#" from the six lines below, fill in the values,
+  # and delete the "status: in-preparation" line above.
+  # journal: "Plant Biotechnology Journal"
+  # year: 2027
+  # volume: <volume>
+  # start: <first page>
+  # end: <last page>
+  # doi: "<paper DOI>"
+  authors:
+    - family-names: Lin
+      given-names: Raymond Ching-Min
+    - family-names: Wang
+      given-names: Meng-Jia
+    - family-names: Chang
+      given-names: Hung-Shuo
+    - family-names: Liao
+      given-names: Hong-Yuan Mark
+    - family-names: Tsay
+      given-names: Yi-Fang
