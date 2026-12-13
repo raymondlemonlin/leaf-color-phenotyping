@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Xcode (capture/ios_app) ----
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.mobileprovision
+*.p12
+
+# ---- Android Studio (capture/android_app) ----
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+captures/
