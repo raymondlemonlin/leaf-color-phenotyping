@@ -93,7 +93,9 @@ All automatic functions are off; every photo is taken with these values:
 
 Exposure 170 and focus 70 were chosen for our setup: camera around 18 cm above the tray, lighting provided by white LED panels. Check both again if the camera height or the lighting changes. The values are set in `SETTINGS` at the top of the script.
 
-## Methods text
+## Describing this method in a publication
+
+If you use this script, please cite our paper (see [Citation](../../README.md#citation) in the main README) and credit uvc-util. Example text:
 
 > A custom Python script automated image acquisition and camera-parameter adjustment by calling the open-source uvc-util command-line utility (J. Frey, https://github.com/jtfrey/uvc-util) to access standard UVC camera controls; images were captured with ffmpeg.
 
