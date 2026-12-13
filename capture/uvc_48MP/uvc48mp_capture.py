@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Raymond Ching-Min Lin
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
-Capture top-view tray photos with an IMX582 48 MP USB (UVC) camera on macOS at fixed camera settings.
+Capture top-view tray photos with a 48 MP USB (UVC) camera on macOS at fixed camera settings.
 
 Camera controls (white balance, exposure, focus, ...) are set through the open-source command-line tool
 uvc-util (https://github.com/jtfrey/uvc-util); the photo is taken with ffmpeg (avfoundation).
@@ -63,7 +63,7 @@ def setc(uvc, control, value):
 def verify_camera(uvc):
     r = run([uvc, "--list-devices"])
     if VIDPID.lower() not in ((r.stdout or "") + (r.stderr or "")).lower():
-        raise RuntimeError(f"IMX582 camera ({VIDPID}) not detected by uvc-util")
+        raise RuntimeError(f"48 MP camera ({VIDPID}) not detected by uvc-util")
 
 
 def parse_sample(x):
@@ -95,7 +95,7 @@ def capture(ffmpeg, outfile):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="IMX582 48 MP UVC capture at fixed settings (macOS).")
+    ap = argparse.ArgumentParser(description="48 MP UVC capture at fixed settings (macOS).")
     ap.add_argument("sample", nargs="?", help="<treatment>_<tray>_<n>DAS, e.g. 0mM_1_0DAS")
     ap.add_argument("--exp", required=True, help="experiment ID used as the file-name prefix, e.g. 261128 (sowing date)")
     ap.add_argument("--wb", default="6500", help="white balance in K; one value or a comma list for a WB series, e.g. 4000,6500,9000 (default 6500)")
@@ -108,14 +108,14 @@ def main():
     treatment, tray, das = parse_sample(a.sample or input("Sample name (e.g. 0mM_1_0DAS): "))
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     series = len(wbs) > 1
-    folder = Path(a.out).expanduser() / f"{a.exp}_{treatment}_{tray}_IMX582_{'WBseries_' if series else ''}{das}_{stamp}"
+    folder = Path(a.out).expanduser() / f"{a.exp}_{treatment}_{tray}_48MP_{'WBseries_' if series else ''}{das}_{stamp}"
     folder.mkdir(parents=True, exist_ok=False)
     print(f"Output folder: {folder}")
     for wb in wbs:
         print(f"Applying WB = {wb} K ...")
         apply_settings(uvc, wb)
         time.sleep(SETTLE_S)
-        outfile = folder / (f"{a.exp}_{treatment}_{tray}_IMX582_WB{wb}_{das}.jpg" if series else f"{a.exp}_{treatment}_{tray}_IMX582_{das}.jpg")
+        outfile = folder / (f"{a.exp}_{treatment}_{tray}_48MP_WB{wb}_{das}.jpg" if series else f"{a.exp}_{treatment}_{tray}_48MP_{das}.jpg")
         capture(ffmpeg, outfile)
         print(f"Saved: {outfile.name}")
     print("Done.")

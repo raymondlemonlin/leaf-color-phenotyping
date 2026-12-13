@@ -1,4 +1,4 @@
-# IMX582 48 MP UVC camera capture
+# 48 MP UVC camera capture
 
 Python script that takes top-view tray photos at fixed camera settings with a 48 MP USB camera connected to a macOS computer, for leaf color phenotyping. It can take a single photo (white balance 6500 K) or a white-balance series (e.g. 4000, 6500 and 9000 K) with all other settings unchanged.
 
@@ -67,12 +67,12 @@ python3 uvc48mp_capture.py --exp 261128 --out ~/photos tt18_2mM_3_1DAS
 One new folder per run (the time stamp keeps runs apart):
 
 ```
-261128_0mM_1_IMX582_0DAS_20261213_101500/
-    261128_0mM_1_IMX582_0DAS.jpg
-261128_2mM_3_IMX582_WBseries_1DAS_20261213_102000/
-    261128_2mM_3_IMX582_WB4000_1DAS.jpg
-    261128_2mM_3_IMX582_WB6500_1DAS.jpg
-    261128_2mM_3_IMX582_WB9000_1DAS.jpg
+261128_0mM_1_48MP_0DAS_20261213_101500/
+    261128_0mM_1_48MP_0DAS.jpg
+261128_2mM_3_48MP_WBseries_1DAS_20261213_102000/
+    261128_2mM_3_48MP_WB4000_1DAS.jpg
+    261128_2mM_3_48MP_WB6500_1DAS.jpg
+    261128_2mM_3_48MP_WB9000_1DAS.jpg
 ```
 
 Images are 8000 x 6000 px JPEG (ffmpeg quality `-q:v 2`).
