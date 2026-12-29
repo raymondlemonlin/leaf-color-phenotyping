@@ -777,10 +777,10 @@ if __name__ == '__main__':
     # All thresholds use normalized values from 0 to 1.
     # Use None to disable a limit.
 
-    H_MIN = 0.10   # maize setting 
+    H_MIN = 0.10   # maize setting
     H_MAX = None
 
-    S_MIN = 0.11   # maize settin
+    S_MIN = 0.10   # maize setting
     S_MAX = None
 
     I_MIN = None  
