@@ -76,10 +76,13 @@ Results are written to `yolov7/seg/runs/predict-seg/<name>/`:
 
 H is in degrees (0–360); S, I, R, G and B are on a 0–1 scale. The CSV files are written when the run finishes.
 
-## Excpetions
+## Exceptions
 The following additional changes for specifics experiments in this study were made.
+
 (1) For the light-intensity test (Fig. 5a) we set `MIN_S_THRESHOLD = 0`, because at 15,890 lx the saturation of many leaves falls below 0.20.
+
 (2) For fluorescent lighting in Fig. 5c, the dark rims of the seedholders for Arabidopsis look brown and the model sometimes segments them as leaves. For these images we excluded masks with a mean hue below 45°(HSI). Images taken at a low white balance (mask transfer)
+
 (3) In our white-balance test with the 48-MP camera (Fig. 5d,e), the model did not segment the leaves reliably in the 4000 K images. Because all white-balance settings of a tray were captured from the same camera position on the same day, we segmented the leaves in the 6500 K image and applied the masks of its kept leaves to the 4000 K image. Color was then averaged over the pixels of each transferred mask and over the leaves (each leaf counting equally), as in the main script; the S and area filters were not applied again. The code for this step is available on request.
 
 ## Retraining
