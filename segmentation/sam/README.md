@@ -48,11 +48,13 @@ To ensure correctness, the QC images (`qc_sheet.jpg`, or `id_sheet.jpg` for toma
 - **Cabbage** (`--boxes`): a box around the target leaf, `{"photo name": [x1, y1, x2, y2]}` in pixels of the portrait image.
 - **Tomato** (`--overrides`): a hand felt outline (`felt_box`), a lower minimum fraction on the felt for leaflets lying across its edge (`felt_min`), or photos to leave out of the summary (`exclude`); see the top of the script for the format.
 
+In our study, hand corrections were used when segmentation errors were identified manually.
+
 ## Output
 
 | Script | Files |
 |---|---|
-| cabbage | `values.csv` (one row per photo: leaf S, I, R, G, B, B/G, R/G, % clipped, mask size, SAM score), `masks/`, `qc_sheet.jpg` |
+| cabbage | `values.csv` (one row per photo: leaf H, S, I, R, G, B, B/G, R/G, % clipped, mask size, SAM score), `masks/`, `qc_sheet.jpg` |
 | cucumber | `values.csv` (one row per photo: leaf H, S, I, R, G, B, B/G, area, % clipped, SAM score), `masks/`, `qc_<photo>.jpg`, `qc_sheet.jpg` |
 | tomato | `leaflets.csv` (one row per leaflet), `photos.csv` (leaf-weighted mean per photo: each leaflet counts once), `masks/`, `id_sheet.jpg` |
 

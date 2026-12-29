@@ -4,10 +4,10 @@ Python script that separates leaf pixels from the background by color thresholds
 
 ## What the script does
 
-`rgb2rgbthreshold_babycorn.py`, for each cropped image:
+`rgb2rgbthreshold.py`, for each cropped image:
 
 1. Takes every pixel that is not exactly black (RGB 0, 0, 0) as a candidate, so areas you blacked out while cropping are ignored.
-2. Converts each pixel to HSI (H normalized to 0–1) and keeps the pixels that pass the thresholds. Our maize setting: **H ≥ 0.10 and S ≥ 0.11**, no other limits.
+2. Converts each pixel to HSI (H normalized to 0–1) and keeps the pixels that pass the thresholds. Our maize setting: **H ≥ 0.10 and S ≥ 0.10**, no other limits (experiment 260920 was analysed with S ≥ 0.11, which changes its mean S by less than 0.0001).
 3. Reports, before and after filtering, the mean, first and third quartile of H, S, I, R, G and B, and the number of accepted and rejected pixels.
 
 Saturation is calculated per pixel, S = 1 − 3·min(R, G, B)/(R + G + B), and then averaged over the accepted pixels.
@@ -31,7 +31,7 @@ pip install torch opencv-python numpy pandas matplotlib seaborn tqdm openpyxl
 ## Usage
 
 ```
-python rgb2rgbthreshold_babycorn.py
+python rgb2rgbthreshold.py
 ```
 
 The script asks for the image file or folder, and whether to also save histograms and boxplots.

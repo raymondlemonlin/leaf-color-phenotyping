@@ -16,7 +16,7 @@ Method
      (cuts neighbouring leaves joined at the top edge); eroded 5 px to drop mixed leaf/background edge pixels.
   5. Optional hand prompts after visual QC: a box [x1, y1, x2, y2] per photo (--boxes JSON file); the box centre is then
      the positive point and the candidate with the highest score is used.
-Values per leaf (pixel means, 0-1): S = 1 - 3 min(R,G,B)/(R+G+B), I, R, G, B, B/G, R/G, % clipped pixels; plus the mean
+Values per leaf (pixel means): H (HSI, degrees), S = 1 - 3 min(R,G,B)/(R+G+B), I, R, G, B (0-1), B/G, R/G, % clipped pixels; plus the mean
 color of the orange card and the median grey of the felt as light references.
 
 Usage
@@ -40,7 +40,10 @@ def portrait(a):
 def stats(rgb, mask):
     px = rgb[mask].astype(np.float64) / 255.0; r, g, b = px[:, 0], px[:, 1], px[:, 2]; s_ = r + g + b
     sat = np.where(s_ > EPS, 1 - 3 * np.minimum(np.minimum(r, g), b) / (s_ + EPS), 0.0)
-    return dict(R=r.mean(), G=g.mean(), B=b.mean(), BG=b.mean() / g.mean(), RG=r.mean() / g.mean(), S=sat.mean(), I=(s_ / 3).mean(),
+    num = 0.5 * ((r - g) + (r - b)); den = np.sqrt((r - g) ** 2 + (r - b) * (g - b))
+    th = np.degrees(np.arccos(np.clip(num / (den + EPS), -1.0, 1.0)))
+    hue = np.where((den <= 1e-6) | (sat <= 1e-6), 0.0, np.where(b <= g, th, 360.0 - th))   # HSI hue, degrees (grey pixels 0, as in the YOLO script)
+    return dict(H=hue.mean(), R=r.mean(), G=g.mean(), B=b.mean(), BG=b.mean() / g.mean(), RG=r.mean() / g.mean(), S=sat.mean(), I=(s_ / 3).mean(),
                 clipped_pct=(px.max(1) >= 0.999).mean() * 100)
 
 

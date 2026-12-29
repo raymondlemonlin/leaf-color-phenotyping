@@ -13,13 +13,14 @@ Instance segmentation of individual leaves with YOLOv7, followed by per-leaf col
 
 The thresholds are set at the top of the script (`MIN_S_THRESHOLD`, `MAX_S_THRESHOLD`, `MINIMUM_PIXEL`, `MAXIMUM_PIXEL`). The area thresholds were chosen for our image size and camera distance; adjust them for your own images.
 
+
 ## Files
 
 | Path | Contents |
 |---|---|
 | `predict_mask_individual_hsi_leafid_threshold_leaf.py` | segmentation + per-leaf color script |
-| `weights/arabidopsis_leaf_seg_260518modelorig_best.pt` | trained model for Arabidopsis (training run `260518modelorig`) |
-| `weights/bokchoy_leaf_seg_260519bcmodel_best.pt` | trained model for bok choy, also used for sweet basil (training run `260519bcmodel`) |
+| `weights/arabidopsis_leaf_seg_260518modelorig_best.pt` | trained model for Arabidopsis, also used for sweet basil (training run `260518modelorig`) |
+| `weights/bokchoy_leaf_seg_260519bcmodel_best.pt` | trained model for bok choy (training run `260519bcmodel`) |
 | `training/leaf_seg_arabidopsis.yaml`, `training/leaf_seg_bokchoy.yaml` | dataset files for training |
 | `training/hyp_leaf_seg.yaml` | training hyperparameters (identical for both models) |
 | `training/opt_arabidopsis.yaml`, `training/opt_bokchoy.yaml` | full training options recorded by YOLOv7 for each run |
@@ -56,7 +57,11 @@ python segment/predict_mask_individual_hsi_leafid_threshold_leaf.py \
     --source <folder with cropped images> --name run1
 ```
 
-Use `bokchoy_leaf_seg_260519bcmodel_best.pt` for bok choy and sweet basil. These are the settings used in our study (inference size 512 px, confidence threshold 0.25, NMS IoU threshold 0.45).
+Use `bokchoy_leaf_seg_260519bcmodel_best.pt` for bok choy. These are the settings used in our study (inference size 512 px, confidence threshold 0.25, NMS IoU threshold 0.45).
+
+For bok choy we measured one target leaf per plant (each image cropped to one plant): we identified the leaf on the `<image>_leaf_id.jpg` output and took that leaf's row in `individual_leaf_hsi.csv`. The S and area filters are not used for bok choy.
+
+For sweet basil we used the Arabidopsis model with the same settings and counted all leaves regardless of size: at the top of the script set `MINIMUM_PIXEL = 0` and `MAXIMUM_PIXEL = 10**10` (no area limit), and `MIN_S_THRESHOLD = 0.10`, `MAX_S_THRESHOLD = 0.99`.
 
 ## Output
 
@@ -70,6 +75,12 @@ Results are written to `yolov7/seg/runs/predict-seg/<name>/`:
 | image files | the input images with the leaf masks and IDs drawn on them |
 
 H is in degrees (0–360); S, I, R, G and B are on a 0–1 scale. The CSV files are written when the run finishes.
+
+## Excpetions
+The following additional changes for specifics experiments in this study were made.
+(1) For the light-intensity test (Fig. 5a) we set `MIN_S_THRESHOLD = 0`, because at 15,890 lx the saturation of many leaves falls below 0.20.
+(2) For fluorescent lighting in Fig. 5c, the dark rims of the seedholders for Arabidopsis look brown and the model sometimes segments them as leaves. For these images we excluded masks with a mean hue below 45°(HSI). Images taken at a low white balance (mask transfer)
+(3) In our white-balance test with the 48-MP camera (Fig. 5d,e), the model did not segment the leaves reliably in the 4000 K images. Because all white-balance settings of a tray were captured from the same camera position on the same day, we segmented the leaves in the 6500 K image and applied the masks of its kept leaves to the 4000 K image. Color was then averaged over the pixels of each transferred mask and over the leaves (each leaf counting equally), as in the main script; the S and area filters were not applied again. The code for this step is available on request.
 
 ## Retraining
 
